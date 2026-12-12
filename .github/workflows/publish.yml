@@ -1,0 +1,29 @@
+name: Publish to site
+
+# On every push to main: open (or update) one pull request in the site repo
+# with this tool's files. There is no build; the files are published exactly
+# as they are in this repo. If the site already has these exact files, nothing
+# happens. The site's page that loads them lives in the site repo and is not
+# touched from here.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    uses: FidelisAnalog/tool-publish/.github/workflows/publish.yml@v1
+    with:
+      tool: composite-sine-signal-demo
+      target_repo: FidelisAnalog/Documentation
+      app_client_id: ${{ vars.PUBLISH_APP_CLIENT_ID }}
+      files: |
+        signal-composition.js => assets/tools/signal-composition.js
+        signal-composition.css => assets/tools/signal-composition.css
+      merge: manual
+    secrets:
+      app_private_key: ${{ secrets.PUBLISH_APP_PRIVATE_KEY }}
